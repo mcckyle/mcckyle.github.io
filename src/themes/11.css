@@ -1,59 +1,199 @@
-/* Filename: 11.css (December 2025 Theme) */
+/* Filename: src/themes/11.css (December 2026 Theme) */
 
 /* ====================================
-   Theme Tokens.
+   Root Design System - Light Mode.
 ======================================= */
 :root {
-  /* Core Palette for Christmas. */
-  --primary: #e24d4d; /* Color: Festive Red. */
-  --secondary: #3c9b5b; /* Color: Evergreen Pine. */
-  --accent: #f4e9c7; /* Color: Candlelight Cream. */
-  --highlight: #e9f4ff; /* Color: Frost Glow. */
+  /* Brand System. */
+  --brand: #5b7fa8;
+  --brand-strong: #3b5d80;
+  --brand-soft: #e5edf6;
 
-  --ember: #ff6656; /* Color: Hearth Ember. */
-  --berry: #c94161; /* Color: Cranberry Rose. */
-  --sage: #b3d4c4; /* Color: Winter Sage. */
+  /* Accent System. */
+  --accent: #ad9468;
+  --accent-strong: #856b45;
+  --accent-soft: #f0e9dd;
+
+  /* Seasonal System. */
+  --maple: #829fc1;
+  --harvest: #c1aa82;
+  --ember: #b78071;
+  --berry: #788ca9;
+  --sage: #829a91;
+
+  /* Highlight System. */
+  --highlight: #fcfdff;
+  --highlight-soft: #eaf0f7;
 
   /* Backgrounds and Surfaces. */
-  --bg-base: #0a0e12; /* Color: Winter Night Sky. */
-  --surface: rgba(24, 30, 38, 0.85);
-  --surface-alt: rgba(30, 38, 46, 0.8);
-  --line: rgba(255, 255, 255, 0.08);
-  --glass: rgba(255, 255, 255, 0.05);
+  --bg-base: #f4f7fb; /* Color: Winter Night Sky. */
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-strong: rgba(255, 255, 255, 0.96);
+  --surface-alt: #eaf0f6;
 
-  /* Text Tokens. */
-  --text-strong: #ffffff;
-  --text: #e5eaee;
-  --text-muted: #b7c2cc;
+  --glass: rgba(255, 255, 255, 0.52);
+  --glass-border: rgba(255, 255, 255, 0.76);
+  --line: rgba(56, 77, 101, 0.1);
 
-  /* System Tokens. */
-  --radius-sm: 0.5rem;
-  --radius-md: 1rem;
-  --radius-lg: 1.5rem;
+  /* Text System. */
+  --text-muted: #718094;
+  --text: #344252;
+  --text-strong: #1b2635;
 
+  /* Radius System. */
+  --radius-sm: 0.7rem;
+  --radius-md: 1.15rem;
+  --radius-lg: 1.65rem;
+
+  /* Spacing System. */
   --space-xs: 0.5rem;
   --space-sm: 1rem;
   --space-md: 2rem;
   --space-lg: 4rem;
   --space-xl: 6rem;
 
-  --blur-sm: blur(8px);
-  --blur-md: blur(18px);
+  /* Shadow System. */
+  --shadow-sm:
+  0 1px 3px rgba(22, 39, 58, 0.025), 0 12px 28px rgba(47, 68, 92, 0.035);
+  --shadow-md:
+  0 12px 32px rgba(22, 39, 58, 0.04), 0 32px 72px rgba(47, 68, 92, 0.05);
+  --shadow-lg:
+  0 24px 72px rgba(22, 39, 58, 0.055), 0 64px 128px rgba(91, 127, 168, 0.06);
 
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.12);
-  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.25);
-
-  /* Effects. */
-  --footer-bg: #10161c;
+  /* Motion & Focus System. */
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--brand) 30%, transparent);
   --ease: cubic-bezier(0.33, 1, 0.68, 1);
-  --transition: 0.45s var(--ease);
+  --transition-slow: 800ms var(--ease);
+  --transition: 300ms var(--ease);
+  --transition-fast: 160ms var(--ease);
+
+  color-scheme: light;
 }
 
 /* ====================================
-   List Accent Styles.
+   December Atmospheric Background Styles.
 ======================================= */
-ul li::before {
-  content: "🎄"; /* Christmas Tree Emoji For December 2025!! */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -16%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+  radial-gradient(
+    850px circle at 12% 4%,
+    rgba(139, 159, 193, 0.13),
+    transparent 70%
+  ),
+  radial-gradient(
+    900px circle at 88% 12%,
+    rgba(173, 148, 104, 0.075),
+    transparent 72%
+  ),
+  radial-gradient(
+    1200px circle at 50% 108%,
+    rgba(220, 231, 243, 0.34),
+    transparent 80%
+  );
+}
+
+/* ====================================
+   December Micro Texture Styles.
+======================================= */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.004;
+  background-image: radial-gradient(
+    circle,
+    rgba(56, 77, 101, 0.2) 1px,
+    transparent 1px
+  );
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at center, #000, transparent 88%);
+}
+
+/* ====================================
+   Dark Mode Theme Media Query Styles.
+======================================= */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Brand System. */
+    --brand: #8eafd3;
+    --brand-strong: #b4cbe4;
+    --brand-soft: #243347;
+
+    /* Accent System. */
+    --accent: #d0b78a;
+    --accent-strong: #e5cca5;
+    --accent-soft: #342e25;
+
+    /* Seasonal System. */
+    --maple: #8eafd3;
+    --harvest: #d0b78a;
+    --ember: #d19a88;
+    --berry: #8eafd3;
+    --sage: #a0b9ae;
+
+    /* Highlight System. */
+    --highlight: #1b2635;
+    --highlight-soft: #141e2b;
+
+    /* Background & Surface System. */
+    --bg-base: #0d131c;
+    --surface: rgba(23, 31, 43, 0.84);
+    --surface-strong: rgba(29, 39, 53, 0.96);
+    --surface-alt: #192332;
+    --glass: rgba(23, 31, 43, 0.62);
+    --glass-border: rgba(255, 255, 255, 0.075);
+    --line: rgba(142, 175, 211, 0.12);
+
+    /* Text System. */
+    --text-muted: #a2adbc;
+    --text: #dde5ee;
+    --text-strong: #f7f9fc;
+
+    /* Shadow System. */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 12px 28px rgba(0, 0, 0, 0.1);
+    --shadow-md:
+    0 12px 32px rgba(0, 0, 0, 0.16), 0 32px 72px rgba(0, 0, 0, 0.14);
+    --shadow-lg:
+    0 24px 72px rgba(0, 0, 0, 0.22), 0 64px 128px rgba(0, 0, 0, 0.18);
+
+    color-scheme: dark;
+  }
+  body::before {
+    background:
+    radial-gradient(
+      850px circle at 12% 5%,
+      rgba(142, 175, 211, 0.09),
+      transparent 70%
+    ),
+    radial-gradient(
+      900px circle at 88% 12%,
+      rgba(208, 183, 138, 0.065),
+      transparent 72%
+    ),
+    radial-gradient(
+      1300px circle at 50% 108%,
+      rgba(5, 8, 13, 0.96),
+      transparent 80%
+    );
+  }
+  body::after {
+    background-image: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.18) 1px,
+      transparent 1px
+    );
+  }
+}
+
+/*ul li::before {
+  content: "🎄";
   position: absolute;
   top: 0.25rem;
   left: 0;
@@ -71,10 +211,6 @@ ul li:hover::before {
   transform: rotate(3deg) scale(1.15);
   color: var(--primary);
 }
-
-/* ====================================
-   Failling Snow Accent Styles.
-======================================= */
 .snowflake {
   position: fixed;
   top: -10px;
@@ -88,7 +224,6 @@ ul li:hover::before {
 
   animation: snowfall linear infinite;
 }
-
 .snowflake:nth-child(3n) {
   font-size: 0.6rem;
   opacity: 0.4;
@@ -97,10 +232,6 @@ ul li:hover::before {
   font-size: 1rem;
   opacity: 0.7;
 }
-
-/* ====================================
-   Animations Styles.
-======================================= */
 @keyframes snowfall {
   0% {
     transform: translateY(-10vh);
@@ -110,4 +241,4 @@ ul li:hover::before {
     transform: translateY(110vh);
     opacity: 0;
   }
-}
+}*/
