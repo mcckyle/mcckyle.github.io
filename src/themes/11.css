@@ -54,11 +54,11 @@
 
   /* Shadow System. */
   --shadow-sm:
-  0 1px 3px rgba(22, 39, 58, 0.025), 0 12px 28px rgba(47, 68, 92, 0.035);
+    0 1px 3px rgba(22, 39, 58, 0.025), 0 12px 28px rgba(47, 68, 92, 0.035);
   --shadow-md:
-  0 12px 32px rgba(22, 39, 58, 0.04), 0 32px 72px rgba(47, 68, 92, 0.05);
+    0 12px 32px rgba(22, 39, 58, 0.04), 0 32px 72px rgba(47, 68, 92, 0.05);
   --shadow-lg:
-  0 24px 72px rgba(22, 39, 58, 0.055), 0 64px 128px rgba(91, 127, 168, 0.06);
+    0 24px 72px rgba(22, 39, 58, 0.055), 0 64px 128px rgba(91, 127, 168, 0.06);
 
   /* Motion & Focus System. */
   --focus-ring: 0 0 0 3px color-mix(in srgb, var(--brand) 30%, transparent);
@@ -80,21 +80,21 @@ body::before {
   z-index: -2;
   pointer-events: none;
   background:
-  radial-gradient(
-    850px circle at 12% 4%,
-    rgba(139, 159, 193, 0.13),
-    transparent 70%
-  ),
-  radial-gradient(
-    900px circle at 88% 12%,
-    rgba(173, 148, 104, 0.075),
-    transparent 72%
-  ),
-  radial-gradient(
-    1200px circle at 50% 108%,
-    rgba(220, 231, 243, 0.34),
-    transparent 80%
-  );
+    radial-gradient(
+      850px circle at 12% 4%,
+      rgba(139, 159, 193, 0.13),
+      transparent 70%
+    ),
+    radial-gradient(
+      900px circle at 88% 12%,
+      rgba(173, 148, 104, 0.075),
+      transparent 72%
+    ),
+    radial-gradient(
+      1200px circle at 50% 108%,
+      rgba(220, 231, 243, 0.34),
+      transparent 80%
+    );
 }
 
 /* ====================================
@@ -159,29 +159,29 @@ body::after {
     /* Shadow System. */
     --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 12px 28px rgba(0, 0, 0, 0.1);
     --shadow-md:
-    0 12px 32px rgba(0, 0, 0, 0.16), 0 32px 72px rgba(0, 0, 0, 0.14);
+      0 12px 32px rgba(0, 0, 0, 0.16), 0 32px 72px rgba(0, 0, 0, 0.14);
     --shadow-lg:
-    0 24px 72px rgba(0, 0, 0, 0.22), 0 64px 128px rgba(0, 0, 0, 0.18);
+      0 24px 72px rgba(0, 0, 0, 0.22), 0 64px 128px rgba(0, 0, 0, 0.18);
 
     color-scheme: dark;
   }
   body::before {
     background:
-    radial-gradient(
-      850px circle at 12% 5%,
-      rgba(142, 175, 211, 0.09),
-      transparent 70%
-    ),
-    radial-gradient(
-      900px circle at 88% 12%,
-      rgba(208, 183, 138, 0.065),
-      transparent 72%
-    ),
-    radial-gradient(
-      1300px circle at 50% 108%,
-      rgba(5, 8, 13, 0.96),
-      transparent 80%
-    );
+      radial-gradient(
+        850px circle at 12% 5%,
+        rgba(142, 175, 211, 0.09),
+        transparent 70%
+      ),
+      radial-gradient(
+        900px circle at 88% 12%,
+        rgba(208, 183, 138, 0.065),
+        transparent 72%
+      ),
+      radial-gradient(
+        1300px circle at 50% 108%,
+        rgba(5, 8, 13, 0.96),
+        transparent 80%
+      );
   }
   body::after {
     background-image: radial-gradient(
