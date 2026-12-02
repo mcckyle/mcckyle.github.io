@@ -5,7 +5,7 @@
 
 A personal portfolio built with React and Vite, focused on simple interfaces and modern engineering practices.
 
-![Portfolio Screenshot](./public/images/Screenshot_20261031_153820.png)
+![Portfolio Screenshot](./public/images/Screenshot_20261201_182658.png)
 *A glimpse of my website, captured with a screenshot.*
 
 *🌐 [Live site](https://mcckyle.github.io/)*
