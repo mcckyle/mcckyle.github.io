@@ -26,11 +26,10 @@ html {
 }
 
 /* ====================================
-   Body Styles.
+   Body Defaults Styles.
 ======================================= */
 body {
   min-inline-size: 320px;
-  min-block-size: 100vh;
   min-block-size: 100svh;
   margin: 0;
   overflow-x: clip;
@@ -40,6 +39,7 @@ body {
 
   font-family: "Inter", system-ui, sans-serif;
   font-size: 1rem;
+  font-weight: 400;
   line-height: 1.7;
   letter-spacing: -0.015em;
 }
@@ -48,7 +48,6 @@ body {
    Root Mount Point Styles.
 ======================================= */
 #root {
-  min-block-size: 100vh;
   min-block-size: 100svh;
 }
 
@@ -128,6 +127,7 @@ a:hover {
   transition: transform var(--transition-fast);
 }
 .skip-link:focus {
+  color: var(--text-strong);
   transform: translateY(0);
 }
 .skip-link:hover {

@@ -28,7 +28,7 @@ h4 {
 }
 
 /* ====================================
-   Paragraphs Styles.
+   Paragraphs Defaults Styles.
 ======================================= */
 p {
   margin: 0;
@@ -38,7 +38,7 @@ p {
 }
 
 /* ====================================
-   Lists Styles.
+   Lists Defaults Styles.
 ======================================= */
 ul,
 ol {
@@ -82,6 +82,7 @@ ol {
   transform: translateY(0);
 }
 
+/* Avoid Hover Effects on Touch Devices. */
 @media (hover: none) {
   .surface-card.is-interactive:hover {
     transform: none;

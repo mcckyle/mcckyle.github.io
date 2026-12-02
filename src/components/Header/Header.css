@@ -4,7 +4,7 @@
    Header Hero Styles.
 ======================================= */
 .site-header {
-  padding-block: clamp(4rem, 7vw, 6rem) clamp(5rem, 9vw, 7rem);
+  padding-block: clamp(4rem, 7vw, 6rem) clamp(3.5rem, 5vw, 4.5rem);
 }
 
 /* ====================================
@@ -68,7 +68,7 @@
 ======================================= */
 @media (max-width: 640px) {
   .site-header {
-    padding-block: 3.5rem 4.5rem;
+    padding-block: 3.5rem 3rem;
   }
   .header-title {
     font-size: clamp(2.75rem, 11vw, 4.2rem);

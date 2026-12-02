@@ -3,9 +3,7 @@
 //Date: 18 July 2026
 //Description: This file contains the Header component for the personal React project.
 
-import React from "react";
 import profilePic from "/images/kdm-ocean-01.png";
-
 import "./Header.css";
 
 function Header()

@@ -41,9 +41,9 @@
    Contact Value Styles.
 ======================================= */
 .contact-value {
-  color: var(--brand);
+  color: var(--text);
   font-weight: 550;
-  text-align: right;
+  text-align: end;
 }
 
 /* ====================================
@@ -71,8 +71,11 @@
   line-height: 1;
   transition: transform var(--transition-fast);
 }
-.contact-link:hover > span:last-child {
-  transform: translate(2px, -2px);
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-link:hover > span:last-child {
+    transform: translate(2px, -2px);
+  }
 }
 
 /* ====================================
