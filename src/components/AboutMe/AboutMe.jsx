@@ -1,6 +1,6 @@
 //Filename: AboutMe.jsx
 //Author: Kyle McColgan
-//Date: 29 June 2026
+//Date: 1 December 2026
 //Description: This file contains the AboutMe component for the React personal project.
 
 import React from 'react';
@@ -22,7 +22,7 @@ function AboutMe()
 
           <p>
             My work spans full-stack development and information security,
-            grounded in thoughtful design and practical, real-world impact.
+            with a focus on thoughtful design and practical, real-world impact.
           </p>
 
           <p>
