@@ -74,7 +74,7 @@
   transition: transform var(--transition-fast);
 }
 .contact-link:hover > span:last-child {
-    transform: translate(2px, -2px);
+  transform: translate(2px, -2px);
 }
 
 /* ====================================
