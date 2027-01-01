@@ -1,10 +1,7 @@
 //Filename: Skills.jsx
 //Author: Kyle McColgan
-//Date: 31 October 2026
+//Date: 31 December 2026
 //Description: This file contains the Skills component for the personal React project.
-
-import React from "react";
-import "./Skills.css";
 
 const SKILLS = Object.freeze([
   {
@@ -44,7 +41,7 @@ function Skills()
       </header>
 
       <ul
-        className="content-grid skills-grid"
+        className="content-grid"
         aria-labelledby="skills-title"
       >
         {SKILLS.map((skill) => (

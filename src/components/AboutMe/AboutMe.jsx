@@ -1,9 +1,7 @@
 //Filename: AboutMe.jsx
 //Author: Kyle McColgan
-//Date: 1 December 2026
+//Date: 31 December 2026
 //Description: This file contains the AboutMe component for the React personal project.
-
-import React from 'react';
 
 function AboutMe()
 {
@@ -26,7 +24,8 @@ function AboutMe()
           </p>
 
           <p>
-            Outside of work, I spend time in nature, explore mystery audiobooks, attend live music events, and contribute where I can through community service.
+            Outside of work, I spend time in nature, explore mystery audiobooks,
+            attend live music events, and contribute where I can through community service.
           </p>
 
           <p>

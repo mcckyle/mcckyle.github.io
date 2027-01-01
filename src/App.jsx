@@ -1,9 +1,7 @@
 //Filename: App.jsx
 //Author: Kyle McColgan
-//Date: 1 December 2026
+//Date: 31 December 2026
 //Description: This file contains the App component for the personal React website.
-
-import React from "react";
 
 import Header from "./components/Header/Header.jsx";
 import Mission from "./components/Mission/Mission.jsx";
@@ -16,13 +14,13 @@ import Footer from "./components/Footer/Footer.jsx";
 
 import "./App.css";
 
-/* Pure Layout Primitive with Automatic Accessibility Mapping. */
-function Section({ id, headingId, children, className })
+/* Shared Accessible Section Primitive. */
+function Section({ id, headingId, children, className = "" })
 {
   return (
     <section
       id={id}
-      className={["section", className].filter(Boolean).join(" ")}
+      className={`section ${className}`.trim()}
       aria-labelledby={headingId} //Links the landmark to the child's heading.
     >
       {children}

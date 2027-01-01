@@ -1,56 +1,186 @@
-/* Filename: src/themes/0.css (January 2026 Light Theme) */
+/* Filename: src/themes/0.css (January 2027 Theme - Artic Midnight) */
 
 /* ====================================
    Theme Tokens.
 ======================================= */
 :root {
-  /* Core Palette for January. */
-  --primary: #4b74f2; /* Color: Clear Winter Sky Blue. */
-  --secondary: #8fb3e8; /* Color: Soft Cold Daylight. */
-  --accent: #335dff; /* Color: Focus Accent. */
-  --highlight: #ffffff; /* Color: Clean White. */
+  /* Brand System. */
+  --brand: #587fa8;
+  --brand-strong: #3b638b;
+  --brand-soft: #e6eef6;
+
+  /* Accent System. */
+  --accent: #829dbb;
+  --accent-strong: #607f9f;
+  --accent-soft: #eaf0f6;
+
+  /* Highlight System. */
+  --highlight: #ffffff;
+  --highlight-soft: #edf3f9;
 
   /* Backgrounds and Surfaces. */
-  --bg-base: #f5f7fb; /* Color: Clean Paper White. */
-  --surface: rgba(255, 255, 255, 0.85);
-  --surface-alt: #f8fafc; /* Flat, non-glass surface. */
-  --glass: rgba(255, 255, 255, 0.6);
-  --line: rgba(15, 23, 42, 0.06);
+  --bg-base: #f5f8fc;
+  --surface: rgba(255, 255, 255, 0.84);
+  --surface-strong: rgba(255, 255, 255, 0.97);
+  --surface-alt: #edf2f8;
 
-  /* Text Tokens. */
-  --text-strong: #0f172a; /* Color: Deep Slate. */
-  --text: #1e293b;
-  --text-muted: #64748b;
-  --footer-bg: #eef2f7;
+  --glass: rgba(255, 255, 255, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --line: rgba(53, 77, 105, 0.1);
 
-  /* System Tokens. */
-  --radius-sm: 0.5rem;
-  --radius-md: 1rem;
-  --radius-lg: 1.25rem;
+  /* Text System. */
+  --text-muted: #788697;
+  --text: #354456;
+  --text-strong: #172536;
 
+  /* Radius System. */
+  --radius-sm: 0.7rem;
+  --radius-md: 1.15rem;
+  --radius-lg: 1.65rem;
+
+  /* Spacing System. */
   --space-xs: 0.5rem;
   --space-sm: 1rem;
   --space-md: 2rem;
   --space-lg: 4rem;
   --space-xl: 6rem;
 
-  /* Effects. */
-  --blur-sm: blur(4px);
-  --blur-md: blur(10px);
+  /* Shadow System. */
+  --shadow-sm: 0 1px 3px rgba(24, 42, 63, 0.025),
+               0 12px 28px rgba(47, 70, 96, 0.035);
 
-  --shadow-sm: 0 1px 4px rgba(15, 23, 42, 0.08);
-  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+  --shadow-md: 0 12px 32px rgba(24, 42, 63, 0.04),
+               0 32px 72px rgba(47, 70, 96, 0.05);
 
-  /* Motion. */
+  --shadow-lg: 0 24px 72px rgba(24, 42, 63, 0.055),
+               0 64px 128px rgba(88, 127, 168, 0.055);
+
+  /* Motion & Focus System. */
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--brand) 30%, transparent);
   --ease: cubic-bezier(0.33, 1, 0.68, 1);
-  --transition: 0.35s var(--ease);
+  --transition-slow: 800ms var(--ease);
+  --transition: 300ms var(--ease);
+  --transition-fast: 160ms var(--ease);
+
+  color-scheme: light;
 }
 
 /* ====================================
-   List Accent Styles.
+   January Atmospheric Background Styles.
 ======================================= */
-ul li::before {
-  content: "❄️"; /* Christmas Tree Emoji For December 2025!! */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -16%;
+  z-index: -2;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      850px circle at 12% 5%,
+      rgba(112, 151, 192, 0.12),
+      transparent 70%
+    ),
+    radial-gradient(
+      900px circle at 88% 12%,
+      rgba(164, 184, 207, 0.09),
+      transparent 72%
+    ),
+    radial-gradient(
+      1200px circle at 50% 100%,
+      rgba(220, 231, 243, 0.38),
+      transparent 80%
+    );
+}
+
+/* ====================================
+   January Micro Texture Styles.
+======================================= */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.004;
+  background-image: radial-gradient(
+    circle,
+    rgba(53, 77, 105, 0.2) 1px,
+    transparent 1px
+  );
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at center, #000, transparent 88%);
+}
+
+/* ====================================
+   Dark Mode - Artic Midnight
+-====================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Brand System. */
+    --brand: #8fb3d8;
+    --brand-strong: #b3cce7;
+    --brand-soft: #24364b;
+
+    /* Accent System. */
+    --accent: #a6bdd5;
+    --accent-strong: #c5d7e9;
+    --accent-soft: #253344;
+
+    /* Highlight System. */
+    --highlight: #202c3a;
+    --highlight-soft: #172230;
+
+    /* Background & Surface System. */
+    --bg-base: #0d131d;
+    --surface: rgba(23, 33, 46, 0.84);
+    --surface-strong: rgba(29, 42, 58, 0.96);
+    --surface-alt: #192536;
+    --glass: rgba(23, 33, 46, 0.62);
+    --glass-border: rgba(180, 205, 231, 0.08);
+    --line: rgba(143, 179, 216, 0.12);
+
+    /* Text System. */
+    --text-muted: #9baaba;
+    --text: #dce5ef;
+    --text-strong: #f5f8fc;
+
+    /* Shadow System. */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 12px 28px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.16), 0 32px 72px rgba(0, 0, 0, 0.14);
+    --shadow-lg: 0 24px 72px rgba(0, 0, 0, 0.22), 0 64px 128px rgba(0, 0, 0, 0.18);
+
+    color-scheme: dark;
+  }
+  body::before {
+    background:
+    radial-gradient(
+      850px circle at 12% 5%,
+      rgba(105, 145, 187, 0.095),
+      transparent 70%
+    ),
+    radial-gradient(
+      900px circle at 88% 12%,
+      rgba(143, 179, 216, 0.055),
+      transparent 72%
+    ),
+    radial-gradient(
+      1300px circle at 50% 108%,
+      rgba(4, 8, 14, 0.96),
+      transparent 80%
+    );
+  }
+  body::after {
+    background-image: radial-gradient(
+      circle,
+      rgba(205, 220, 238, 0.18) 1px,
+      transparent 1px
+    );
+  }
+}
+
+/*ul li::before {
+  content: "❄️";
   position: absolute;
   top: 0.15rem;
   left: 0;
@@ -59,33 +189,10 @@ ul li::before {
   opacity: 0.6;
 
   transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
+  opacity 0.25s ease,
+  transform 0.25s ease;
 }
 ul li:hover::before {
   opacity: 1;
   transform: translateX(2px);
-}
-
-/* ====================================
-   Ambient Light Accent Styles.
-======================================= */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-
-  background:
-    radial-gradient(
-      circle at 70% 12%,
-      rgba(75, 116, 242, 0.06),
-      transparent 60%
-    ),
-    radial-gradient(
-      circle at 20% 88%,
-      rgba(143, 179, 232, 0.05),
-      transparent 65%
-    );
-}
+}*/

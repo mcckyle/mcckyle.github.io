@@ -6,6 +6,7 @@
 .container {
   inline-size: min(82rem, 100%);
   margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3vw, 2.5rem);
 }
 
 /* ====================================

@@ -61,8 +61,6 @@ ol {
 
   background: var(--surface);
   box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
 }
 
 /* ====================================
@@ -87,6 +85,14 @@ ol {
   .surface-card.is-interactive:hover {
     transform: none;
     box-shadow: var(--shadow-sm);
+  }
+}
+
+/* Progressive Glass Enhancement. */
+@supports (backdrop-filter: blur(1px)) {
+  .surface-card {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
   }
 }
 

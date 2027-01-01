@@ -20,6 +20,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
+  min-inline-size: 0;
   padding-block: 1.05rem;
   padding-inline: 1.35rem;
 }
@@ -42,7 +43,7 @@
 ======================================= */
 .contact-value {
   color: var(--text);
-  font-weight: 550;
+  font-weight: 500;
   text-align: end;
 }
 
@@ -69,13 +70,11 @@
   flex-shrink: 0;
   font-size: 0.95rem;
   line-height: 1;
+
   transition: transform var(--transition-fast);
 }
-
-@media (hover: hover) and (pointer: fine) {
-  .contact-link:hover > span:last-child {
+.contact-link:hover > span:last-child {
     transform: translate(2px, -2px);
-  }
 }
 
 /* ====================================

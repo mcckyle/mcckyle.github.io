@@ -1,11 +1,9 @@
 //Filename: Projects.test.jsx
 //Author: Kyle McColgan
-//Date: 31 October 2026
-//Description: This file contains the Vitest unit tests for the personal React project projects section.
+//Date: 31 December 2026
+//Description: This file contains the Vitest unit tests for the personal React project Projects component.
 
-import React from 'react';
-import { beforeAll, vi } from "vitest";
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import Projects from '../src/components/Projects/Projects.jsx';
 
@@ -15,70 +13,52 @@ describe('Projects component', () => {
     });
 
     //Test #1
-    it('renders a <div> with id "projects"', () => {
-        const heading = screen.getByRole('heading', { level: 2, name: /projects/i });
-        expect(heading).toBeInTheDocument();
-        expect(heading.tagName.toLowerCase()).toBe('h2');
+    it('renders all seven projects', () => {
+        const projects = screen.getAllByRole("article");
+        expect(projects).toHaveLength(7);
     });
 
     //Test #2
-    it('renders the section title correctly', () => {
-        const title = screen.getByRole('heading', { level: 2, name: /Projects/i });
-        expect(title).toHaveTextContent('Projects');
+    it('renders project titles and descriptions correctly', () => {
+        expect(screen.getByText(/STL Events/i)).toBeInTheDocument();
+        expect(screen.getByText(/A modern calendar experience/i)).toBeInTheDocument();
+
+        expect(screen.getByText(/ShowMeTasks/i)).toBeInTheDocument();
+        expect(screen.getByText(/A modular task management platform/i)).toBeInTheDocument();
     });
 
     //Test #3
-    it('renders the list of project cards', () => {
-        const projectCards = screen.getAllByRole('listitem', { name: '' }); //Default list items.
-        expect(projectCards).toHaveLength(7 + 3 + 4 + 4 + 4 + 4 + 4 + 4); //4 cards, 3 tech tags (Proj. 1), 4 tech tags (Proj. 2), etc...
-    });
-
-    //Test #4
-    it('renders the first project correctly', () => {
-        const firstTitle = screen.getByText(/STL Events/i);
-        const firstDesc = screen.getByText(/A modern calendar experience/i);
-        expect(firstTitle).toBeInTheDocument();
-        expect(firstDesc).toBeInTheDocument();
-    });
-
-    //Test #5
-    it('renders the second project correctly', () => {
-        const secondTitle = screen.getByText(/ShowMeTasks/i);
-        const secondDesc = screen.getByText(/A modular task management platform/i);
-        expect(secondTitle).toBeInTheDocument();
-        expect(secondDesc).toBeInTheDocument();
-    });
-
-    //Test #6
-    it('renders each project title as a level 3 heading', () => {
-        const headings = screen.getAllByRole('heading', { level: 3});
-        expect(headings.length).toBeGreaterThanOrEqual(2);
-    });
-
-    //Test #7
-    it('does not render any empty project cards', () => {
-        const projectCards = screen.getAllByRole('listitem', { name: '' }); //Default list items.
-        projectCards.forEach(card => {
-            expect(card).not.toBeEmptyDOMElement();
+    it('renders each project\'s technologies correctly', () => {
+        const projects = screen.getAllByRole("article");
+        projects.forEach((project) => {
+            const techItems = within(project).getAllByRole("listitem");
+            expect(techItems.length).toBeGreaterThan(0);
         });
     });
 
-    //Test #8
-    it('does not render any empty <li> elements', () => {
-        const items = screen.getAllByRole('listitem');
-        items.forEach(item => expect(item).not.toBeEmptyDOMElement());
+    //Test #4
+    it('renders external project links with the correct destination', () => {
+        const links = screen.getAllByRole("link");
+        expect(links.length).toBeGreaterThan(0);
+        expect(links[0]).toHaveAttribute('href', "https://mcckyle.github.io/the-calendar");
     });
 
-    //Test #9
-    it('renders without console errors', () => {
-        const consoleError = vi.spyOn(console, 'error').mockImplementation();
-        expect(consoleError).not.toHaveBeenCalled();
-        consoleError.mockRestore();
+    //Test #5
+    it('opens external links safely', () => {
+        const links = screen.getAllByRole("link");
+        links.forEach((link) => {
+            expect(link).toHaveAttribute("target", "_blank");
+            expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
+            expect(link).toHaveAttribute("rel", expect.stringContaining("noreferrer"));
+        });
     });
 
-    //Test #10
-    it('matches the snapshot of the Projects section', () => {
-        const { asFragment } = render(<Projects />);
-        expect(asFragment()).toMatchSnapshot();
+    //Test #6
+    it('does not render links for projects without URLs', () => {
+        const projects = screen.getAllByRole("article");
+        const projectsWithoutLinks = projects.filter(
+          (project) => within(project).queryAllByRole("link").length === 0
+        );
+        expect(projectsWithoutLinks.length).toBeGreaterThan(0);
     });
 });

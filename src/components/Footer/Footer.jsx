@@ -1,9 +1,8 @@
 //Filename: Footer.jsx
 //Author: Kyle McColgan
-//Date: 18 June 2026
+//Date: 31 December 2026
 //Description: This file contains the Footer component for the personal React project.
 
-import React from "react";
 import "./Footer.css";
 
 function Footer()

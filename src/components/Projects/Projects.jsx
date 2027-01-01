@@ -1,9 +1,8 @@
 //Filename: Projects.jsx
 //Author: Kyle McColgan
-//Date: 31 October 2026
+//Date: 31 December 2026
 //Description: This file contains the Projects component for the personal React project.
 
-import React from "react";
 import "./Projects.css";
 
 const PROJECTS = Object.freeze([
@@ -74,7 +73,7 @@ function Projects()
       </header>
 
       <ul
-        className="content-grid projects-grid"
+        className="content-grid"
         aria-labelledby="projects-title"
       >
         {PROJECTS.map((project) => (
@@ -93,7 +92,7 @@ function Projects()
                     rel="noopener noreferrer"
                     aria-label={`View ${project.title} project (opens in a new tab)`}
                   >
-                    <span>View Project</span>
+                    View Project
                     <span aria-hidden="true">↗</span>
                   </a>
                 )}

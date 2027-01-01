@@ -1,9 +1,7 @@
 //Filename: Mission.jsx
 //Author: Kyle McColgan
-//Date: 29 June 2026
+//Date: 31 December 2026
 //Description: This file contains the Mission component for the React personal project.
-
-import React from 'react';
 
 function Mission()
 {
@@ -17,15 +15,15 @@ function Mission()
 
         <div className="section-text">
           <p className="section-lead">
-            My mission consists of sharing the wealth of knowledge earned
-            throughout my career in order to uplift and elevate the
-            technology community in Saint Louis.
+            My mission is to share the wealth of knowledge earned
+            throughout my career to uplift and elevate the
+            open-source community and the tech scene in Saint Louis.
           </p>
 
           <p>
-            Through mentorship and collaboration, I strive to contribute
-            simple, modern systems that raise the standard of local innovation
-            and strengthen the people behind it.
+            By building and supporting software that solves real problems
+            and investing in others through mentorship and collaboration,
+            I work to raise the standard of local innovation and strengthen the people behind it.
           </p>
         </div>
       </>

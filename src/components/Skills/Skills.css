@@ -1,18 +1,7 @@
 /* Filename: src/components/Skills/Skills.css */
 
-/* ====================================
-   Skills Grid Styles.
--====================================== */
-.skills-grid {
-  align-items: stretch;
-}
-
-/* ====================================
-   Skills Cards Styles.
-======================================= */
-.skill {
-  block-size: 100%;
-}
+/* Skills uses global section layout.
+ No additional layout styles required. */
 
 /* ====================================
    Skills Ambient Overlay Styles.

@@ -1,13 +1,6 @@
 /* Filename: src/components/Projects/Projects.css */
 
 /* ====================================
-   Projects Grid Styles.
-======================================= */
-.projects-grid {
-  align-items: stretch;
-}
-
-/* ====================================
    Projects Card Styles.
 ======================================= */
 .project {
@@ -52,11 +45,13 @@
 .project-link:hover {
   color: var(--accent);
 }
-.project-link > span:last-child {
+.project-link > span {
+  display: inline-block;
   font-size: 0.95rem;
+
   transition: transform var(--transition-fast);
 }
-.project-link:hover > span:last-child {
+.project-link:hover > span {
   transform: translate(2px, -2px);
 }
 
@@ -89,17 +84,3 @@
   line-height: 1.35;
   white-space: nowrap;
 }
-
-@media (hover: hover) and (pointer: fine) {
-  .project-link:hover > span:last-child {
-    transform: translate(2px, -2px);
-  }
-}
-
-/* ====================================
-   Projects Media Query Styles.
-======================================= */
-/*@media (max-width: 420px)
-{
-    .project-header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
-}*/

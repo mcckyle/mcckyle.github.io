@@ -1,9 +1,8 @@
 //Filename: Experience.jsx
 //Author: Kyle McColgan
-//Date: 31 October 2026
+//Date: 31 December 2026
 //Description: This file contains the Experience component for the React personal project.
 
-import React from "react";
 import "./Experience.css";
 
 const EXPERIENCES = Object.freeze([

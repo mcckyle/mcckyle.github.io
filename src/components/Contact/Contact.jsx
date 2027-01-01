@@ -1,9 +1,8 @@
 //Filename: Contact.jsx
 //Author: Kyle McColgan
-//Date: 31 October 2026
+//Date: 31 December 2026
 //Description: This file contains the Contact component for the React personal project.
 
-import React from "react";
 import "./Contact.css";
 
 const CONTACTS = Object.freeze([
@@ -36,10 +35,13 @@ function Contact()
                 <a
                   className="contact-link"
                   href={item.href}
-                  {...(item.newTab && {
-                    target: "_blank",
-                    rel: "noopener noreferrer",
-                  })}
+                  target={item.newTab ? "_blank" : undefined}
+                  rel={item.newTab ? "noopener noreferrer" : undefined}
+                  aria-label={
+                    item.newTab
+                      ? `${item.label}: ${item.value} (opens in a new tab)`
+                      : undefined
+                  }
                 >
                   <span>{item.value}</span>
                   {item.newTab && (

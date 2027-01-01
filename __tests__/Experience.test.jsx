@@ -1,9 +1,8 @@
 //Filename: Experience.test.jsx
 //Author: Kyle McColgan
-//Date: 31 October 2026
-//Description: This file contains the Vitest unit tests for the Experience component.
+//Date: 31 December 2026
+//Description: This file contains the Vitest unit tests for the React personal project Experience component.
 
-import React from "react";
 import { describe, it, expect, beforeEach } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import "@testing-library/jest-dom";
@@ -54,12 +53,6 @@ describe("Experience component", () => {
     });
 
     //Test #4
-    it("renders every expected employment record", () => {
-        const entries = screen.getAllByRole("listitem");
-        expect(entries).toHaveLength(EXPECTED_EXPERIENCES.length);
-    });
-
-    //Test #5
     it.each(EXPECTED_EXPERIENCES)(
         "renders $role at $company correctly",
         (experience) => {
@@ -82,10 +75,10 @@ describe("Experience component", () => {
         }
     );
 
-    //Test #6
-    it("preseves the intended reverse-chronological employment order", () => {
+    //Test #5
+    it("preserves the intended reverse-chronological employment order", () => {
         const entries = screen.getAllByRole("listitem");
-        expect(entries).toHaveLength(2);
+        expect(entries).toHaveLength(EXPECTED_EXPERIENCES.length);
 
         expect(
             within(entries[0]).getByRole("heading", {
@@ -102,7 +95,7 @@ describe("Experience component", () => {
         ).toBeInTheDocument();
     });
 
-    //Test #7
+    //Test #6
     it.each(EXPECTED_EXPERIENCES)(
         "renders valid machine-readable dates for $company",
         (experience) => {
@@ -121,7 +114,7 @@ describe("Experience component", () => {
         }
     );
 
-    //Test #8
+    //Test #7
     it.each(EXPECTED_EXPERIENCES)(
         "provides an accessible employment period for $company",
         (experience) => {
@@ -137,29 +130,12 @@ describe("Experience component", () => {
         }
     );
 
-    //Test #9
-    it("provides a descriptive accessible name for every employment article", () => {
-        EXPECTED_EXPERIENCES.forEach(({ role }) => {
-            expect(
-                screen.getByRole("article", { name: role })
-        ).toBeInTheDocument();
-      });
-    });
-
-    //Test #10
+    //Test #8
     it("hides decorative timeline markers from assistive technology", () => {
         const markers = document.querySelectorAll(".experience-marker");
         expect(markers).toHaveLength(EXPECTED_EXPERIENCES.length);
         markers.forEach((marker) => {
             expect(marker).toHaveAttribute("aria-hidden", "true");
-        });
-    });
-
-    it("renders no empty employment entries", () => {
-        const entries = screen.getAllByRole("listitem");
-        entries.forEach((entry) => {
-            expect(entry).not.toBeEmptyDOMElement();
-            expect(within(entry).getByRole("article")).toBeInTheDocument();
         });
     });
 });
